@@ -3,58 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aura Market | Download Oficial</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>Aura Market | Oficial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #4D7BFF;
+            --accent: #00D1FF;
+            --bg: #050505;
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #fff; line-height: 1.6; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-        .container { max-width: 600px; width: 90%; margin: 40px auto; text-align: center; }
-        header { padding-bottom: 40px; }
-        .logo { font-size: 60px; font-weight: 900; letter-spacing: -3px; margin-bottom: 10px; }
-        .dot { color: #4D7BFF; }
-        .badge { background: #111; border: 1px solid #333; color: #FFD700; padding: 8px 20px; border-radius: 50px; font-size: 12px; font-weight: bold; display: inline-block; margin-bottom: 20px; }
-        .hero-text h2 { font-size: 28px; margin-bottom: 15px; color: #efefef; }
-        .hero-text p { color: #888; font-size: 16px; margin-bottom: 30px; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Fundo Animado */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% -20%, #1e2a4a 0%, #050505 80%);
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(77, 123, 255, 0.1);
+            border: 1px solid rgba(77, 123, 255, 0.3);
+            border-radius: 100px;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .logo {
+            font-size: 50px;
+            font-weight: 800;
+            letter-spacing: -3px;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span { color: var(--primary); -webkit-text-fill-color: var(--primary); }
+
+        .tagline {
+            color: #aaa;
+            font-size: 16px;
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+
         .btn-download {
-            background: #fff; color: #000; padding: 20px 40px; border-radius: 15px;
-            text-decoration: none; font-weight: 900; font-size: 20px;
-            display: inline-block; transition: 0.3s;
-            box-shadow: 0 10px 30px rgba(77, 123, 255, 0.2);
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 18px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
         }
-        .btn-download:hover { background: #4D7BFF; color: #fff; transform: translateY(-3px); }
-        .security-box {
-            background: #0A0A0A; border: 1px solid #1A1A1A; padding: 25px;
-            border-radius: 20px; margin-top: 40px; text-align: left;
+
+        .btn-download:hover {
+            transform: scale(1.02);
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(77, 123, 255, 0.5);
         }
-        .security-box h3 { color: #4D7BFF; margin-bottom: 8px; font-size: 17px; }
-        .security-box p { font-size: 13px; color: #777; }
-        footer { margin-top: 50px; color: #333; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .security {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .security h3 {
+            font-size: 14px;
+            color: #fff;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .security p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .footer-text {
+            margin-top: 30px;
+            font-size: 10px;
+            color: #444;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Animação de flutuação */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            margin: 0 auto 20px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 15px 30px rgba(77, 123, 255, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <div class="badge">✦ DOWNLOAD OFICIAL V1.0</div>
-            <h1 class="logo">AURA<span class="dot">.</span></h1>
-            <div class="hero-text">
-                <h2>O Marketplace de Elite.</h2>
-                <p>Acesse o app oficial do Aura Market para Android e comece a anunciar agora mesmo.</p>
-            </div>
-            
-            <a href="https://expo.dev/artifacts/eas/pPjqXsFbmYnWiWoE5hD7hn.apk" class="btn-download">
-                📥 BAIXAR APLICATIVO (.APK)
-            </a>
-        </header>
+    <div class="bg-glow"></div>
 
-        <div class="security-box">
-            <h3>🛡️ Instalação Segura</h3>
-            <p>Por ser um app independente, o Android pode perguntar se você deseja instalar. Clique em <strong>"Instalar assim mesmo"</strong> para concluir.</p>
+    <div class="container">
+        <div class="badge">✦ Versão Oficial 1.0</div>
+        
+        <div class="app-icon">A</div>
+
+        <h1 class="logo">AURA<span>.</span></h1>
+        <p class="tagline">O Marketplace de Elite.<br>Compre e venda com exclusividade.</p>
+
+        <a href="https://expo.dev/artifacts/eas/pPjqXsFbmYnWiWoE5hD7hn.apk" class="btn-download">
+            Baixar Agora
+        </a>
+
+        <div class="security">
+            <h3>🛡️ Download Verificado</h3>
+            <p>Este aplicativo é seguro. Caso apareça um aviso do Android, clique em "Instalar assim mesmo".</p>
         </div>
 
-        <footer>
-            &copy; 2026 Aura Market - Santana de Parnaíba/SP
-        </footer>
+        <p class="footer-text">© 2026 Aura Market</p>
     </div>
 
 </body>
